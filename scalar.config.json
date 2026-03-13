@@ -6,6 +6,7 @@
     "description": "Get Started with the Scalar Docs"
   },
   "siteConfig": {
+    "subdomain": "big-test",
     "logo": {
       "darkMode": "https://cdn.scalar.com/marketing/landing/logo-dark.svg",
       "lightMode": "https://cdn.scalar.com/marketing/landing/logo-light.svg"
