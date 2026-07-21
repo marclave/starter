@@ -1,0 +1,4009 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Warp API",
+    "version": "0.0.1",
+    "summary": "Warp Public API - API for accessing your organization's data on Warp."
+  },
+  "paths": {
+    "/v1/departments": {
+      "get": {
+        "tags": ["Departments"],
+        "operationId": "Departments.list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "The unique public id of the department",
+              "title": "startsWith(\"dpt_\")",
+              "examples": ["dpt_1234"],
+              "pattern": "^dpt_"
+            },
+            "required": false,
+            "description": "The unique public id of the department"
+          },
+          {
+            "name": "beforeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "The unique public id of the department",
+              "title": "startsWith(\"dpt_\")",
+              "examples": ["dpt_1234"],
+              "pattern": "^dpt_"
+            },
+            "required": false,
+            "description": "The unique public id of the department"
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "createdAt"],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "The unique public id of the department",
+                            "title": "startsWith(\"dpt_\")",
+                            "examples": ["dpt_1234"],
+                            "pattern": "^dpt_"
+                          },
+                          "name": { "type": "string", "examples": ["Engineering", "Marketing", "Sales"] },
+                          "createdAt": { "$ref": "#/components/schemas/Date" }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "List all departments for your company."
+      },
+      "post": {
+        "tags": ["Departments"],
+        "operationId": "Departments.create",
+        "parameters": [],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name", "createdAt"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The unique public id of the department",
+                      "title": "startsWith(\"dpt_\")",
+                      "examples": ["dpt_1234"],
+                      "pattern": "^dpt_"
+                    },
+                    "name": { "type": "string", "examples": ["Engineering", "Marketing", "Sales"] },
+                    "createdAt": { "$ref": "#/components/schemas/Date" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "DepartmentAlreadyExists",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/DepartmentAlreadyExists" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a new department.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/departments/{id}": {
+      "patch": {
+        "tags": ["Departments"],
+        "operationId": "Departments.update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "The unique public id of the department",
+              "title": "startsWith(\"dpt_\")",
+              "examples": ["dpt_1234"],
+              "pattern": "^dpt_"
+            },
+            "required": true,
+            "description": "The unique public id of the department"
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name", "createdAt"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The unique public id of the department",
+                      "title": "startsWith(\"dpt_\")",
+                      "examples": ["dpt_1234"],
+                      "pattern": "^dpt_"
+                    },
+                    "name": { "type": "string", "examples": ["Engineering", "Marketing", "Sales"] },
+                    "createdAt": { "$ref": "#/components/schemas/Date" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DepartmentNotFound",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/DepartmentNotFound" } }
+            }
+          },
+          "409": {
+            "description": "DepartmentAlreadyExists",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/DepartmentAlreadyExists" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Update an existing department.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [],
+                "properties": { "name": { "type": "string" } },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/time_off/policies": {
+      "get": {
+        "tags": ["Time Off"],
+        "operationId": "Time Off.getPolicies",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a string starting with \"top_\"",
+              "title": "startsWith(\"top_\")",
+              "examples": ["top_1234"],
+              "pattern": "^top_"
+            },
+            "required": false,
+            "description": "a string starting with \"top_\""
+          },
+          {
+            "name": "beforeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a string starting with \"top_\"",
+              "title": "startsWith(\"top_\")",
+              "examples": ["top_1234"],
+              "pattern": "^top_"
+            },
+            "required": false,
+            "description": "a string starting with \"top_\""
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "timeOffTypeId",
+                          "timeOffTypeName",
+                          "paid",
+                          "isUnlimited",
+                          "schedule",
+                          "unit",
+                          "name",
+                          "description",
+                          "hoursWorkedPerChunk",
+                          "minutesPerChunk",
+                          "minutesPerPeriod"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "a string starting with \"top_\"",
+                            "title": "startsWith(\"top_\")",
+                            "examples": ["top_1234"],
+                            "pattern": "^top_"
+                          },
+                          "timeOffTypeId": {
+                            "type": "string",
+                            "description": "a string starting with \"tot_\"",
+                            "title": "startsWith(\"tot_\")",
+                            "examples": ["tot_1234"],
+                            "pattern": "^tot_"
+                          },
+                          "timeOffTypeName": {
+                            "type": "string",
+                            "examples": ["Vacation", "Sick Leave", "Work from home", "Maternity Leave"]
+                          },
+                          "paid": { "type": "boolean" },
+                          "isUnlimited": { "type": "boolean" },
+                          "schedule": {
+                            "type": "string",
+                            "enum": ["per_hour_worked", "monthly", "yearly", "unlimited"]
+                          },
+                          "unit": { "type": "string", "enum": ["hour", "day"] },
+                          "name": {
+                            "type": "string",
+                            "examples": ["Company-Wide Vacation Policy", "Contractor Sick Leave Policy"]
+                          },
+                          "description": {
+                            "anyOf": [{ "type": "string" }, { "type": "null" }],
+                            "examples": ["Vacation policy for the whole company", "Contractor Sick Leave Policy"]
+                          },
+                          "hoursWorkedPerChunk": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+                          "minutesPerChunk": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+                          "minutesPerPeriod": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "TimeOffPolicyNotFound",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TimeOffPolicyNotFound" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Get the time off policies for your company"
+      }
+    },
+    "/v1/time_off/policies/{id}": {
+      "get": {
+        "tags": ["Time Off"],
+        "operationId": "Time Off.getPolicy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "a string starting with \"top_\"",
+              "title": "startsWith(\"top_\")",
+              "examples": ["top_1234"],
+              "pattern": "^top_"
+            },
+            "required": true,
+            "description": "a string starting with \"top_\""
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "timeOffTypeId",
+                    "timeOffTypeName",
+                    "paid",
+                    "isUnlimited",
+                    "schedule",
+                    "unit",
+                    "name",
+                    "description",
+                    "hoursWorkedPerChunk",
+                    "minutesPerChunk",
+                    "minutesPerPeriod"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "a string starting with \"top_\"",
+                      "title": "startsWith(\"top_\")",
+                      "examples": ["top_1234"],
+                      "pattern": "^top_"
+                    },
+                    "timeOffTypeId": {
+                      "type": "string",
+                      "description": "a string starting with \"tot_\"",
+                      "title": "startsWith(\"tot_\")",
+                      "examples": ["tot_1234"],
+                      "pattern": "^tot_"
+                    },
+                    "timeOffTypeName": {
+                      "type": "string",
+                      "examples": ["Vacation", "Sick Leave", "Work from home", "Maternity Leave"]
+                    },
+                    "paid": { "type": "boolean" },
+                    "isUnlimited": { "type": "boolean" },
+                    "schedule": {
+                      "type": "string",
+                      "enum": ["per_hour_worked", "monthly", "yearly", "unlimited"]
+                    },
+                    "unit": { "type": "string", "enum": ["hour", "day"] },
+                    "name": {
+                      "type": "string",
+                      "examples": ["Company-Wide Vacation Policy", "Contractor Sick Leave Policy"]
+                    },
+                    "description": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "examples": ["Vacation policy for the whole company", "Contractor Sick Leave Policy"]
+                    },
+                    "hoursWorkedPerChunk": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+                    "minutesPerChunk": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+                    "minutesPerPeriod": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "TimeOffPolicyNotFound",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TimeOffPolicyNotFound" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Get a specific time off policy by id"
+      }
+    },
+    "/v1/time_off/assignments": {
+      "get": {
+        "tags": ["Time Off"],
+        "operationId": "Time Off.getAssignments",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          { "name": "afterId", "in": "query", "schema": { "type": "string" }, "required": false },
+          { "name": "beforeId", "in": "query", "schema": { "type": "string" }, "required": false },
+          {
+            "name": "policyIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "a string starting with \"top_\"",
+                "title": "startsWith(\"top_\")",
+                "examples": ["top_1234"],
+                "pattern": "^top_"
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "workerIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "The id of the worker.",
+                "title": "startsWith(\"wrk_\")",
+                "examples": ["wrk_1234"],
+                "pattern": "^wrk_"
+              }
+            },
+            "required": false
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "policyId", "workerId", "assignedAt"],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "policyId": {
+                            "type": "string",
+                            "description": "a string starting with \"top_\"",
+                            "title": "startsWith(\"top_\")",
+                            "examples": ["top_1234"],
+                            "pattern": "^top_"
+                          },
+                          "workerId": {
+                            "type": "string",
+                            "description": "The id of the worker.",
+                            "title": "startsWith(\"wrk_\")",
+                            "examples": ["wrk_1234"],
+                            "pattern": "^wrk_"
+                          },
+                          "assignedAt": { "$ref": "#/components/schemas/Date" }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Time off assignments are mappings between workers and time off policies. Useful for finding out which policies a worker is assigned to, or which workers are assigned to a given policy."
+      }
+    },
+    "/v1/time_off/balances": {
+      "get": {
+        "tags": ["Time Off"],
+        "operationId": "Time Off.getBalances",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          { "name": "afterId", "in": "query", "schema": { "type": "string" }, "required": false },
+          { "name": "beforeId", "in": "query", "schema": { "type": "string" }, "required": false },
+          {
+            "name": "policyIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "a string starting with \"top_\"",
+                "title": "startsWith(\"top_\")",
+                "examples": ["top_1234"],
+                "pattern": "^top_"
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "workerIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "The id of the worker.",
+                "title": "startsWith(\"wrk_\")",
+                "examples": ["wrk_1234"],
+                "pattern": "^wrk_"
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "policyId",
+                          "legacyWorkerId",
+                          "accruedUnlocked",
+                          "accruedLocked",
+                          "used",
+                          "holds",
+                          "available"
+                        ],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "policyId": {
+                            "type": "string",
+                            "description": "a string starting with \"top_\"",
+                            "title": "startsWith(\"top_\")",
+                            "examples": ["top_1234"],
+                            "pattern": "^top_"
+                          },
+                          "legacyWorkerId": { "type": "string" },
+                          "accruedUnlocked": { "type": "number" },
+                          "accruedLocked": { "type": "number" },
+                          "used": { "type": "number" },
+                          "holds": { "type": "number" },
+                          "available": { "type": "number" }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "TimeOffPolicyNotFound",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TimeOffPolicyNotFound" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Get worker remaining time-off balances."
+      }
+    },
+    "/v1/time_off/requests": {
+      "get": {
+        "tags": ["Time Off"],
+        "operationId": "Time Off.getRequests",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          { "name": "afterId", "in": "query", "schema": { "type": "string" }, "required": false },
+          { "name": "beforeId", "in": "query", "schema": { "type": "string" }, "required": false },
+          {
+            "name": "statuses",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["pending", "approved", "denied"] }
+            },
+            "required": false
+          },
+          {
+            "name": "policyIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "a string starting with \"top_\"",
+                "title": "startsWith(\"top_\")",
+                "examples": ["top_1234"],
+                "pattern": "^top_"
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "workerIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "The id of the worker.",
+                "title": "startsWith(\"wrk_\")",
+                "examples": ["wrk_1234"],
+                "pattern": "^wrk_"
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "startsOnOrAfter",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          },
+          {
+            "name": "startsBefore",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          },
+          {
+            "name": "endsOnOrAfter",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          },
+          {
+            "name": "endsBefore",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Date" },
+            "required": false
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "timeOffPolicyId",
+                          "workerId",
+                          "status",
+                          "startAt",
+                          "endAt",
+                          "reason",
+                          "createdAt",
+                          "requestedMinutes",
+                          "timeZone"
+                        ],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "timeOffPolicyId": {
+                            "type": "string",
+                            "description": "a string starting with \"top_\"",
+                            "title": "startsWith(\"top_\")",
+                            "examples": ["top_1234"],
+                            "pattern": "^top_"
+                          },
+                          "workerId": {
+                            "type": "string",
+                            "description": "The id of the worker.",
+                            "title": "startsWith(\"wrk_\")",
+                            "examples": ["wrk_1234"],
+                            "pattern": "^wrk_"
+                          },
+                          "status": { "type": "string", "enum": ["pending", "approved", "denied"] },
+                          "startAt": { "$ref": "#/components/schemas/Date" },
+                          "endAt": { "$ref": "#/components/schemas/Date" },
+                          "reason": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+                          "createdAt": { "$ref": "#/components/schemas/Date" },
+                          "requestedMinutes": { "type": "number" },
+                          "timeZone": {
+                            "anyOf": [{ "type": "string" }, { "type": "null" }],
+                            "description": "The time zone that the worker is requesting time off in.",
+                            "examples": ["America/New_York"]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "TimeOffRequestNotFoundError",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TimeOffRequestNotFoundError" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Get the time off requests that workers in your company have made."
+      }
+    },
+    "/v1/workers": {
+      "get": {
+        "tags": ["Workers"],
+        "operationId": "Workers.list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "The id of the worker.",
+              "title": "startsWith(\"wrk_\")",
+              "examples": ["wrk_1234"],
+              "pattern": "^wrk_"
+            },
+            "required": false,
+            "description": "The id of the worker."
+          },
+          {
+            "name": "beforeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "The id of the worker.",
+              "title": "startsWith(\"wrk_\")",
+              "examples": ["wrk_1234"],
+              "pattern": "^wrk_"
+            },
+            "required": false,
+            "description": "The id of the worker."
+          },
+          {
+            "name": "statuses",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+              }
+            },
+            "required": false
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "schema": { "type": "array", "items": { "type": "string", "enum": ["employee", "contractor"] } },
+            "required": false
+          },
+          { "name": "workEmail", "in": "query", "schema": { "type": "string" }, "required": false }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "position",
+                          "type",
+                          "status",
+                          "startDate",
+                          "endDate",
+                          "isBusiness",
+                          "businessName",
+                          "firstName",
+                          "lastName",
+                          "email",
+                          "workEmail",
+                          "preferredName",
+                          "displayName",
+                          "timeZone",
+                          "department"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "The id of the worker.",
+                            "title": "startsWith(\"wrk_\")",
+                            "examples": ["wrk_1234"],
+                            "pattern": "^wrk_"
+                          },
+                          "position": { "type": "string", "examples": ["Research Engineer"] },
+                          "type": { "type": "string", "enum": ["employee", "contractor"] },
+                          "status": {
+                            "type": "string",
+                            "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+                          },
+                          "startDate": {
+                            "type": "string",
+                            "description": "A date string in the form YYYY-MM-DD",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                            "title": "Date string",
+                            "examples": ["2000-01-01", "2001-09-11"]
+                          },
+                          "endDate": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "A date string in the form YYYY-MM-DD",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                "title": "Date string",
+                                "examples": ["2000-01-01", "2001-09-11"]
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "isBusiness": {
+                            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+                            "examples": [false]
+                          },
+                          "businessName": {
+                            "anyOf": [{ "type": "string" }, { "type": "null" }],
+                            "examples": [null, "Galt Enterprises, LLC"]
+                          },
+                          "firstName": { "type": "string", "examples": ["Jonathan", "Melissa"] },
+                          "lastName": { "type": "string", "examples": ["Galt", "Jones"] },
+                          "email": {
+                            "type": "string",
+                            "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                            "title": "Email",
+                            "examples": ["john@joinwarp.com"],
+                            "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                          },
+                          "workEmail": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                                "title": "Email",
+                                "examples": ["john@joinwarp.com"],
+                                "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                              },
+                              { "type": "null" }
+                            ]
+                          },
+                          "preferredName": {
+                            "anyOf": [{ "type": "string", "examples": ["John"] }, { "type": "null" }]
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "description": "The \"ui\" name of a worker. If it's a business contractor business name is used. Otherwise we default to preferred name, then first-last.",
+                            "examples": ["Jack Galt"]
+                          },
+                          "timeZone": {
+                            "anyOf": [{ "type": "string" }, { "type": "null" }],
+                            "description": "The IANA timezone of the worker (e.g., America/New_York).",
+                            "examples": ["America/New_York", "Europe/London", null]
+                          },
+                          "department": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "required": ["id", "name"],
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The unique public id of the department",
+                                    "title": "startsWith(\"dpt_\")",
+                                    "examples": ["dpt_1234"],
+                                    "pattern": "^dpt_"
+                                  },
+                                  "name": { "type": "string" }
+                                },
+                                "additionalProperties": false
+                              },
+                              { "type": "null" }
+                            ],
+                            "description": "The department the worker belongs to, or null if unassigned.",
+                            "examples": [{ "id": "dpt_1234", "name": "Engineering" }, null]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "List all workers. Workers include anyone employed by the company, whether US or international, full-time employees or contractors."
+      }
+    },
+    "/v1/workers/{id}": {
+      "get": {
+        "tags": ["Workers"],
+        "operationId": "Workers.get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "The id of the worker.",
+              "title": "startsWith(\"wrk_\")",
+              "examples": ["wrk_1234"],
+              "pattern": "^wrk_"
+            },
+            "required": true,
+            "description": "The id of the worker."
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "position",
+                    "type",
+                    "status",
+                    "startDate",
+                    "endDate",
+                    "isBusiness",
+                    "businessName",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "workEmail",
+                    "preferredName",
+                    "displayName",
+                    "timeZone",
+                    "department"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The id of the worker.",
+                      "title": "startsWith(\"wrk_\")",
+                      "examples": ["wrk_1234"],
+                      "pattern": "^wrk_"
+                    },
+                    "position": { "type": "string", "examples": ["Research Engineer"] },
+                    "type": { "type": "string", "enum": ["employee", "contractor"] },
+                    "status": {
+                      "type": "string",
+                      "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+                    },
+                    "startDate": {
+                      "type": "string",
+                      "description": "A date string in the form YYYY-MM-DD",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "title": "Date string",
+                      "examples": ["2000-01-01", "2001-09-11"]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "A date string in the form YYYY-MM-DD",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "title": "Date string",
+                          "examples": ["2000-01-01", "2001-09-11"]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "isBusiness": {
+                      "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+                      "examples": [false]
+                    },
+                    "businessName": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "examples": [null, "Galt Enterprises, LLC"]
+                    },
+                    "firstName": { "type": "string", "examples": ["Jonathan", "Melissa"] },
+                    "lastName": { "type": "string", "examples": ["Galt", "Jones"] },
+                    "email": {
+                      "type": "string",
+                      "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                      "title": "Email",
+                      "examples": ["john@joinwarp.com"],
+                      "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                    },
+                    "workEmail": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                          "title": "Email",
+                          "examples": ["john@joinwarp.com"],
+                          "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "preferredName": {
+                      "anyOf": [{ "type": "string", "examples": ["John"] }, { "type": "null" }]
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "The \"ui\" name of a worker. If it's a business contractor business name is used. Otherwise we default to preferred name, then first-last.",
+                      "examples": ["Jack Galt"]
+                    },
+                    "timeZone": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "description": "The IANA timezone of the worker (e.g., America/New_York).",
+                      "examples": ["America/New_York", "Europe/London", null]
+                    },
+                    "department": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": ["id", "name"],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The unique public id of the department",
+                              "title": "startsWith(\"dpt_\")",
+                              "examples": ["dpt_1234"],
+                              "pattern": "^dpt_"
+                            },
+                            "name": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ],
+                      "description": "The department the worker belongs to, or null if unassigned.",
+                      "examples": [{ "id": "dpt_1234", "name": "Engineering" }, null]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified worker could not be found.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkerNotFoundError" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Get a specific worker by id."
+      },
+      "delete": {
+        "tags": ["Workers"],
+        "operationId": "Workers.deleteWorker",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "The id of the worker.",
+              "title": "startsWith(\"wrk_\")",
+              "examples": ["wrk_1234"],
+              "pattern": "^wrk_"
+            },
+            "required": true,
+            "description": "The id of the worker."
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "204": { "description": "Success" },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified worker could not be found.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkerNotFoundError" } }
+            }
+          },
+          "409": {
+            "description": "This worker cannot be deleted because they have progressed beyond the draft or invited stage. Active workers must be properly offboarded.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/CannotDeleteWorker" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Delete a worker. Only workers who have not yet completed onboarding can be deleted. Active workers must be properly offboarded."
+      }
+    },
+    "/v1/workers/employee": {
+      "post": {
+        "tags": ["Workers"],
+        "operationId": "Workers.createEmployee",
+        "parameters": [],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "position",
+                    "type",
+                    "status",
+                    "startDate",
+                    "endDate",
+                    "isBusiness",
+                    "businessName",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "workEmail",
+                    "preferredName",
+                    "displayName",
+                    "timeZone",
+                    "department"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The id of the worker.",
+                      "title": "startsWith(\"wrk_\")",
+                      "examples": ["wrk_1234"],
+                      "pattern": "^wrk_"
+                    },
+                    "position": { "type": "string", "examples": ["Research Engineer"] },
+                    "type": { "type": "string", "enum": ["employee", "contractor"] },
+                    "status": {
+                      "type": "string",
+                      "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+                    },
+                    "startDate": {
+                      "type": "string",
+                      "description": "A date string in the form YYYY-MM-DD",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "title": "Date string",
+                      "examples": ["2000-01-01", "2001-09-11"]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "A date string in the form YYYY-MM-DD",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "title": "Date string",
+                          "examples": ["2000-01-01", "2001-09-11"]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "isBusiness": {
+                      "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+                      "examples": [false]
+                    },
+                    "businessName": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "examples": [null, "Galt Enterprises, LLC"]
+                    },
+                    "firstName": { "type": "string", "examples": ["Jonathan", "Melissa"] },
+                    "lastName": { "type": "string", "examples": ["Galt", "Jones"] },
+                    "email": {
+                      "type": "string",
+                      "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                      "title": "Email",
+                      "examples": ["john@joinwarp.com"],
+                      "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                    },
+                    "workEmail": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                          "title": "Email",
+                          "examples": ["john@joinwarp.com"],
+                          "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "preferredName": {
+                      "anyOf": [{ "type": "string", "examples": ["John"] }, { "type": "null" }]
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "The \"ui\" name of a worker. If it's a business contractor business name is used. Otherwise we default to preferred name, then first-last.",
+                      "examples": ["Jack Galt"]
+                    },
+                    "timeZone": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "description": "The IANA timezone of the worker (e.g., America/New_York).",
+                      "examples": ["America/New_York", "Europe/London", null]
+                    },
+                    "department": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": ["id", "name"],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The unique public id of the department",
+                              "title": "startsWith(\"dpt_\")",
+                              "examples": ["dpt_1234"],
+                              "pattern": "^dpt_"
+                            },
+                            "name": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ],
+                      "description": "The department the worker belongs to, or null if unassigned.",
+                      "examples": [{ "id": "dpt_1234", "name": "Engineering" }, null]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/HttpApiDecodeError" },
+                    { "$ref": "#/components/schemas/StateRegistrationRequired" }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DepartmentNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/DepartmentNotFound" },
+                    { "$ref": "#/components/schemas/WorkplaceNotFound" },
+                    { "$ref": "#/components/schemas/ManagerNotFoundError" },
+                    { "$ref": "#/components/schemas/PayScheduleNotConfigured" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a new US employee. The worker will be created in draft status and must be invited separately via the invite endpoint. If hiring in a state without an existing tax registration, you must specify the stateRegistration field.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "firstName",
+                  "lastName",
+                  "position",
+                  "startDate",
+                  "email",
+                  "departmentId",
+                  "managerId",
+                  "workLocation",
+                  "compensation"
+                ],
+                "properties": {
+                  "firstName": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "examples": ["Jonathan"],
+                    "minLength": 1
+                  },
+                  "lastName": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "examples": ["Galt"],
+                    "minLength": 1
+                  },
+                  "position": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "The employee's job title.",
+                    "title": "nonEmptyString",
+                    "examples": ["Software Engineer", "VP of Sales"],
+                    "minLength": 1
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "A date string in the form YYYY-MM-DD",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "title": "Date string",
+                    "examples": ["2000-01-01", "2001-09-11"]
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Personal email address. The invite will be sent here.",
+                    "title": "Email",
+                    "examples": ["john@joinwarp.com"],
+                    "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                  },
+                  "workEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                        "title": "Email",
+                        "examples": ["john@joinwarp.com"],
+                        "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "Company-issued email address, if applicable."
+                  },
+                  "requireI9": {
+                    "type": "boolean",
+                    "description": "Whether the employee is required to complete I-9 work authorization. Set to false if the employee has already been verified off-platform. Defaults to true."
+                  },
+                  "stateRegistration": {
+                    "type": "string",
+                    "enum": ["self_managed", "warp_managed"],
+                    "description": "How state tax registration is handled for this employee's work state. Required when hiring in a state where your company doesn't have an existing registration. Use 'self_managed' if you've already registered in this state, or 'warp_managed' for Warp to handle registration on your behalf."
+                  },
+                  "departmentId": {
+                    "type": "string",
+                    "description": "The department to assign this employee to.",
+                    "title": "startsWith(\"dpt_\")",
+                    "examples": ["dpt_1234"],
+                    "pattern": "^dpt_"
+                  },
+                  "managerId": {
+                    "type": "string",
+                    "description": "The worker id of this employee's direct manager.",
+                    "title": "startsWith(\"wrk_\")",
+                    "examples": ["wrk_1234"],
+                    "pattern": "^wrk_"
+                  },
+                  "stockOptions": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "description": "a non-negative number",
+                        "title": "greaterThanOrEqualTo(0)",
+                        "minimum": 0
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "Number of stock options granted to this employee.",
+                    "examples": [10000]
+                  },
+                  "workLocation": {
+                    "anyOf": [
+                      { "$ref": "#/components/schemas/OfficeWorkLocation" },
+                      { "$ref": "#/components/schemas/RemoteWorkLocation" }
+                    ],
+                    "description": "Where the employee will work. Either an existing company workplace or a remote US state."
+                  },
+                  "compensation": {
+                    "type": "object",
+                    "required": ["amount", "per"],
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "description": "a positive number",
+                        "title": "positive",
+                        "exclusiveMinimum": 0
+                      },
+                      "per": {
+                        "type": "string",
+                        "enum": ["hour", "year"],
+                        "description": "Whether the amount is per hour or per year."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "The employee's base compensation."
+                  },
+                  "paySchedule": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": ["weekly", "biweekly", "monthly", "semimonthly", "quarterly", "annually"]
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "The employee's pay schedule. Must be a pay schedule that the company has configured."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/workers/contractor": {
+      "post": {
+        "tags": ["Workers"],
+        "operationId": "Workers.createContractor",
+        "parameters": [],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "position",
+                    "type",
+                    "status",
+                    "startDate",
+                    "endDate",
+                    "isBusiness",
+                    "businessName",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "workEmail",
+                    "preferredName",
+                    "displayName",
+                    "timeZone",
+                    "department"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The id of the worker.",
+                      "title": "startsWith(\"wrk_\")",
+                      "examples": ["wrk_1234"],
+                      "pattern": "^wrk_"
+                    },
+                    "position": { "type": "string", "examples": ["Research Engineer"] },
+                    "type": { "type": "string", "enum": ["employee", "contractor"] },
+                    "status": {
+                      "type": "string",
+                      "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+                    },
+                    "startDate": {
+                      "type": "string",
+                      "description": "A date string in the form YYYY-MM-DD",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "title": "Date string",
+                      "examples": ["2000-01-01", "2001-09-11"]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "A date string in the form YYYY-MM-DD",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "title": "Date string",
+                          "examples": ["2000-01-01", "2001-09-11"]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "isBusiness": {
+                      "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+                      "examples": [false]
+                    },
+                    "businessName": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "examples": [null, "Galt Enterprises, LLC"]
+                    },
+                    "firstName": { "type": "string", "examples": ["Jonathan", "Melissa"] },
+                    "lastName": { "type": "string", "examples": ["Galt", "Jones"] },
+                    "email": {
+                      "type": "string",
+                      "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                      "title": "Email",
+                      "examples": ["john@joinwarp.com"],
+                      "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                    },
+                    "workEmail": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                          "title": "Email",
+                          "examples": ["john@joinwarp.com"],
+                          "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "preferredName": {
+                      "anyOf": [{ "type": "string", "examples": ["John"] }, { "type": "null" }]
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "The \"ui\" name of a worker. If it's a business contractor business name is used. Otherwise we default to preferred name, then first-last.",
+                      "examples": ["Jack Galt"]
+                    },
+                    "timeZone": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "description": "The IANA timezone of the worker (e.g., America/New_York).",
+                      "examples": ["America/New_York", "Europe/London", null]
+                    },
+                    "department": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": ["id", "name"],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The unique public id of the department",
+                              "title": "startsWith(\"dpt_\")",
+                              "examples": ["dpt_1234"],
+                              "pattern": "^dpt_"
+                            },
+                            "name": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ],
+                      "description": "The department the worker belongs to, or null if unassigned.",
+                      "examples": [{ "id": "dpt_1234", "name": "Engineering" }, null]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DepartmentNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/DepartmentNotFound" },
+                    { "$ref": "#/components/schemas/ManagerNotFoundError" },
+                    { "$ref": "#/components/schemas/PayScheduleNotConfigured" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a new contractor. The worker will be created in draft status and must be invited separately via the invite endpoint. For business contractors, the businessName field is required.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "entityType",
+                  "firstName",
+                  "lastName",
+                  "position",
+                  "startDate",
+                  "email",
+                  "departmentId",
+                  "managerId",
+                  "workCountry"
+                ],
+                "properties": {
+                  "entityType": {
+                    "type": "string",
+                    "enum": ["individual", "business"],
+                    "description": "Whether the contractor is an individual person or a business entity."
+                  },
+                  "firstName": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "examples": ["Melissa"],
+                    "minLength": 1
+                  },
+                  "lastName": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "examples": ["Jones"],
+                    "minLength": 1
+                  },
+                  "position": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "The contractor's role or job title.",
+                    "title": "nonEmptyString",
+                    "examples": ["Design Consultant", "Freelance Developer"],
+                    "minLength": 1
+                  },
+                  "businessName": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "Required when entityType is \"business\". The legal name of the contractor's business.",
+                    "title": "nonEmptyString",
+                    "examples": ["Galt Enterprises, LLC"],
+                    "minLength": 1
+                  },
+                  "scopeOfWork": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }],
+                    "description": "A description of the work the contractor will perform.",
+                    "examples": ["Frontend development for the customer dashboard"]
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "A date string in the form YYYY-MM-DD",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "title": "Date string",
+                    "examples": ["2000-01-01", "2001-09-11"]
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Personal email address. The invite will be sent here.",
+                    "title": "Email",
+                    "examples": ["john@joinwarp.com"],
+                    "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                  },
+                  "workEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                        "title": "Email",
+                        "examples": ["john@joinwarp.com"],
+                        "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "Company-issued email address, if applicable."
+                  },
+                  "departmentId": {
+                    "type": "string",
+                    "description": "The department to assign this contractor to.",
+                    "title": "startsWith(\"dpt_\")",
+                    "examples": ["dpt_1234"],
+                    "pattern": "^dpt_"
+                  },
+                  "managerId": {
+                    "type": "string",
+                    "description": "The worker id of this contractor's direct manager.",
+                    "title": "startsWith(\"wrk_\")",
+                    "examples": ["wrk_1234"],
+                    "pattern": "^wrk_"
+                  },
+                  "workCountry": {
+                    "type": "string",
+                    "enum": [
+                      "AD",
+                      "AE",
+                      "AF",
+                      "AG",
+                      "AI",
+                      "AL",
+                      "AM",
+                      "AO",
+                      "AQ",
+                      "AR",
+                      "AS",
+                      "AT",
+                      "AU",
+                      "AW",
+                      "AX",
+                      "AZ",
+                      "BA",
+                      "BB",
+                      "BD",
+                      "BE",
+                      "BF",
+                      "BG",
+                      "BH",
+                      "BI",
+                      "BJ",
+                      "BL",
+                      "BM",
+                      "BN",
+                      "BO",
+                      "BQ",
+                      "BR",
+                      "BS",
+                      "BT",
+                      "BV",
+                      "BW",
+                      "BY",
+                      "BZ",
+                      "CA",
+                      "CC",
+                      "CD",
+                      "CF",
+                      "CG",
+                      "CH",
+                      "CI",
+                      "CK",
+                      "CL",
+                      "CM",
+                      "CN",
+                      "CO",
+                      "CR",
+                      "CU",
+                      "CV",
+                      "CW",
+                      "CX",
+                      "CY",
+                      "CZ",
+                      "DE",
+                      "DJ",
+                      "DK",
+                      "DM",
+                      "DO",
+                      "DZ",
+                      "EC",
+                      "EE",
+                      "EG",
+                      "EH",
+                      "ER",
+                      "ES",
+                      "ET",
+                      "FI",
+                      "FJ",
+                      "FK",
+                      "FM",
+                      "FO",
+                      "FR",
+                      "GA",
+                      "GB",
+                      "GD",
+                      "GE",
+                      "GF",
+                      "GG",
+                      "GH",
+                      "GI",
+                      "GL",
+                      "GM",
+                      "GN",
+                      "GP",
+                      "GQ",
+                      "GR",
+                      "GS",
+                      "GT",
+                      "GU",
+                      "GW",
+                      "GY",
+                      "HK",
+                      "HM",
+                      "HN",
+                      "HR",
+                      "HT",
+                      "HU",
+                      "ID",
+                      "IE",
+                      "IL",
+                      "IM",
+                      "IN",
+                      "IO",
+                      "IQ",
+                      "IR",
+                      "IS",
+                      "IT",
+                      "JE",
+                      "JM",
+                      "JO",
+                      "JP",
+                      "KE",
+                      "KG",
+                      "KH",
+                      "KI",
+                      "KM",
+                      "KN",
+                      "KP",
+                      "KR",
+                      "KW",
+                      "KY",
+                      "KZ",
+                      "LA",
+                      "LB",
+                      "LC",
+                      "LI",
+                      "LK",
+                      "LR",
+                      "LS",
+                      "LT",
+                      "LU",
+                      "LV",
+                      "LY",
+                      "MA",
+                      "MC",
+                      "MD",
+                      "ME",
+                      "MF",
+                      "MG",
+                      "MH",
+                      "MK",
+                      "ML",
+                      "MM",
+                      "MN",
+                      "MO",
+                      "MP",
+                      "MQ",
+                      "MR",
+                      "MS",
+                      "MT",
+                      "MU",
+                      "MV",
+                      "MW",
+                      "MX",
+                      "MY",
+                      "MZ",
+                      "NA",
+                      "NC",
+                      "NE",
+                      "NF",
+                      "NG",
+                      "NI",
+                      "NL",
+                      "NO",
+                      "NP",
+                      "NR",
+                      "NU",
+                      "NZ",
+                      "OM",
+                      "PA",
+                      "PE",
+                      "PF",
+                      "PG",
+                      "PH",
+                      "PK",
+                      "PL",
+                      "PM",
+                      "PN",
+                      "PR",
+                      "PS",
+                      "PT",
+                      "PW",
+                      "PY",
+                      "QA",
+                      "RE",
+                      "RO",
+                      "RS",
+                      "RU",
+                      "RW",
+                      "SA",
+                      "SB",
+                      "SC",
+                      "SD",
+                      "SE",
+                      "SG",
+                      "SH",
+                      "SI",
+                      "SJ",
+                      "SK",
+                      "SL",
+                      "SM",
+                      "SN",
+                      "SO",
+                      "SR",
+                      "SS",
+                      "ST",
+                      "SV",
+                      "SX",
+                      "SY",
+                      "SZ",
+                      "TC",
+                      "TD",
+                      "TF",
+                      "TG",
+                      "TH",
+                      "TJ",
+                      "TK",
+                      "TL",
+                      "TM",
+                      "TN",
+                      "TO",
+                      "TR",
+                      "TT",
+                      "TV",
+                      "TW",
+                      "TZ",
+                      "UA",
+                      "UG",
+                      "UM",
+                      "US",
+                      "UY",
+                      "UZ",
+                      "VA",
+                      "VC",
+                      "VE",
+                      "VG",
+                      "VI",
+                      "VN",
+                      "VU",
+                      "WF",
+                      "WS",
+                      "XK",
+                      "YE",
+                      "YT",
+                      "ZA",
+                      "ZM",
+                      "ZW"
+                    ]
+                  },
+                  "compensation": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": ["currency", "amount", "per"],
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "enum": [
+                              "USD",
+                              "AUD",
+                              "BGN",
+                              "BRL",
+                              "CAD",
+                              "CHF",
+                              "CZK",
+                              "DKK",
+                              "EUR",
+                              "GBP",
+                              "HKD",
+                              "HUF",
+                              "IDR",
+                              "INR",
+                              "JPY",
+                              "MYR",
+                              "NOK",
+                              "NZD",
+                              "CNY",
+                              "PLN",
+                              "RON",
+                              "TRY",
+                              "SEK",
+                              "SGD",
+                              "AED",
+                              "ARS",
+                              "BDT",
+                              "BWP",
+                              "CLP",
+                              "COP",
+                              "CRC",
+                              "EGP",
+                              "FJD",
+                              "GEL",
+                              "GHS",
+                              "ILS",
+                              "KES",
+                              "KRW",
+                              "LKR",
+                              "MAD",
+                              "MXN",
+                              "NPR",
+                              "PHP",
+                              "PKR",
+                              "THB",
+                              "UAH",
+                              "UGX",
+                              "UYU",
+                              "VND",
+                              "ZAR",
+                              "ZMW",
+                              "TND",
+                              "NGN",
+                              "RSD",
+                              "TWD",
+                              "GTQ",
+                              "HNL",
+                              "DOP",
+                              "SAR",
+                              "XAF",
+                              "PEN"
+                            ]
+                          },
+                          "amount": {
+                            "type": "number",
+                            "description": "a positive number",
+                            "title": "positive",
+                            "exclusiveMinimum": 0
+                          },
+                          "per": {
+                            "type": "string",
+                            "enum": ["hour", "year", "month", "week"],
+                            "description": "The pay period for the compensation amount."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The pay rate for the contractor. Leave this blank if you'd like to pay this contractor on-demand or via invoicing."
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "The contractor's pay rate. Omit if you'd like to pay on-demand or via invoicing."
+                  },
+                  "paySchedule": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": ["weekly", "biweekly", "monthly", "semimonthly", "quarterly", "annually"]
+                      },
+                      { "type": "null" }
+                    ],
+                    "description": "The contractor's pay schedule. Must be a pay schedule that the company has configured."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/workers/{id}/invite": {
+      "post": {
+        "tags": ["Workers"],
+        "operationId": "Workers.invite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "The id of the worker.",
+              "title": "startsWith(\"wrk_\")",
+              "examples": ["wrk_1234"],
+              "pattern": "^wrk_"
+            },
+            "required": true,
+            "description": "The id of the worker."
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "position",
+                    "type",
+                    "status",
+                    "startDate",
+                    "endDate",
+                    "isBusiness",
+                    "businessName",
+                    "firstName",
+                    "lastName",
+                    "email",
+                    "workEmail",
+                    "preferredName",
+                    "displayName",
+                    "timeZone",
+                    "department"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The id of the worker.",
+                      "title": "startsWith(\"wrk_\")",
+                      "examples": ["wrk_1234"],
+                      "pattern": "^wrk_"
+                    },
+                    "position": { "type": "string", "examples": ["Research Engineer"] },
+                    "type": { "type": "string", "enum": ["employee", "contractor"] },
+                    "status": {
+                      "type": "string",
+                      "enum": ["draft", "invited", "onboarding", "active", "offboarding", "inactive"]
+                    },
+                    "startDate": {
+                      "type": "string",
+                      "description": "A date string in the form YYYY-MM-DD",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "title": "Date string",
+                      "examples": ["2000-01-01", "2001-09-11"]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "A date string in the form YYYY-MM-DD",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "title": "Date string",
+                          "examples": ["2000-01-01", "2001-09-11"]
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "isBusiness": {
+                      "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+                      "examples": [false]
+                    },
+                    "businessName": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "examples": [null, "Galt Enterprises, LLC"]
+                    },
+                    "firstName": { "type": "string", "examples": ["Jonathan", "Melissa"] },
+                    "lastName": { "type": "string", "examples": ["Galt", "Jones"] },
+                    "email": {
+                      "type": "string",
+                      "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                      "title": "Email",
+                      "examples": ["john@joinwarp.com"],
+                      "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                    },
+                    "workEmail": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "An email with a reasonably valid regex (shamelessly taken from zod)",
+                          "title": "Email",
+                          "examples": ["john@joinwarp.com"],
+                          "pattern": "^(?!\\.)(?!.*\\.\\.)([a-z0-9_'+\\-.]*)[a-z0-9_'+-]@([a-z0-9][a-z0-9-]*\\.)+[a-z]{2,}$"
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "preferredName": {
+                      "anyOf": [{ "type": "string", "examples": ["John"] }, { "type": "null" }]
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "The \"ui\" name of a worker. If it's a business contractor business name is used. Otherwise we default to preferred name, then first-last.",
+                      "examples": ["Jack Galt"]
+                    },
+                    "timeZone": {
+                      "anyOf": [{ "type": "string" }, { "type": "null" }],
+                      "description": "The IANA timezone of the worker (e.g., America/New_York).",
+                      "examples": ["America/New_York", "Europe/London", null]
+                    },
+                    "department": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": ["id", "name"],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "The unique public id of the department",
+                              "title": "startsWith(\"dpt_\")",
+                              "examples": ["dpt_1234"],
+                              "pattern": "^dpt_"
+                            },
+                            "name": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ],
+                      "description": "The department the worker belongs to, or null if unassigned.",
+                      "examples": [{ "id": "dpt_1234", "name": "Engineering" }, null]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" },
+                    { "$ref": "#/components/schemas/SubscriptionLimitError" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified worker could not be found.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkerNotFoundError" } }
+            }
+          },
+          "409": {
+            "description": "The worker's current status does not allow this action. For example, only draft or invited workers can be invited, and only draft or invited workers can be deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InvalidWorkerStatusError" },
+                    { "$ref": "#/components/schemas/WorkerAlreadyExistsError" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Send or resend the worker invite so they can accept and complete onboarding to Warp. If the worker has already been invited, the invite will be resent with extended validity."
+      }
+    },
+    "/v1/workplaces": {
+      "get": {
+        "tags": ["Workplaces"],
+        "operationId": "Workplaces.list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "a number less than or equal to 100",
+              "title": "lessThanOrEqualTo(100)"
+            },
+            "required": false,
+            "description": "a number less than or equal to 100"
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Public workplace identifier",
+              "title": "startsWith(\"wkp_\")",
+              "examples": ["wkp_1234"],
+              "pattern": "^wkp_"
+            },
+            "required": false,
+            "description": "Public workplace identifier"
+          },
+          {
+            "name": "beforeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Public workplace identifier",
+              "title": "startsWith(\"wkp_\")",
+              "examples": ["wkp_1234"],
+              "pattern": "^wkp_"
+            },
+            "required": false,
+            "description": "Public workplace identifier"
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["hasMore", "count", "data"],
+                  "properties": {
+                    "hasMore": { "type": "boolean" },
+                    "count": { "type": "integer", "description": "an integer", "title": "int" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "type", "status", "address", "createdAt"],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Public workplace identifier",
+                            "title": "startsWith(\"wkp_\")",
+                            "examples": ["wkp_1234"],
+                            "pattern": "^wkp_"
+                          },
+                          "name": { "type": "string", "examples": ["Warp HQ", "Remote - John Doe"] },
+                          "type": { "type": "string", "enum": ["remote", "office"] },
+                          "status": { "type": "string", "enum": ["active", "archived"] },
+                          "address": {
+                            "type": "object",
+                            "required": ["line1", "city", "postalCode", "state", "country"],
+                            "properties": {
+                              "line1": {
+                                "type": "string",
+                                "description": "a non empty string",
+                                "title": "nonEmptyString",
+                                "minLength": 1
+                              },
+                              "line2": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+                              "city": { "type": "string" },
+                              "postalCode": { "type": "string" },
+                              "state": {
+                                "type": "string",
+                                "enum": [
+                                  "AL",
+                                  "AK",
+                                  "AZ",
+                                  "AR",
+                                  "CA",
+                                  "CO",
+                                  "CT",
+                                  "DC",
+                                  "DE",
+                                  "FL",
+                                  "GA",
+                                  "HI",
+                                  "ID",
+                                  "IL",
+                                  "IN",
+                                  "IA",
+                                  "KS",
+                                  "KY",
+                                  "LA",
+                                  "ME",
+                                  "MD",
+                                  "MA",
+                                  "MI",
+                                  "MN",
+                                  "MS",
+                                  "MO",
+                                  "MT",
+                                  "NE",
+                                  "NV",
+                                  "NH",
+                                  "NJ",
+                                  "NM",
+                                  "NY",
+                                  "NC",
+                                  "ND",
+                                  "OH",
+                                  "OK",
+                                  "OR",
+                                  "PA",
+                                  "RI",
+                                  "SC",
+                                  "SD",
+                                  "TN",
+                                  "TX",
+                                  "UT",
+                                  "VT",
+                                  "VA",
+                                  "WA",
+                                  "WV",
+                                  "WI",
+                                  "WY"
+                                ]
+                              },
+                              "country": { "type": "string", "enum": ["US"] }
+                            },
+                            "additionalProperties": false,
+                            "description": "A valid US address"
+                          },
+                          "createdAt": { "$ref": "#/components/schemas/Date" }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "List all workplaces for your company."
+      },
+      "post": {
+        "tags": ["Workplaces"],
+        "operationId": "Workplaces.create",
+        "parameters": [],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name", "type", "status", "address", "createdAt"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Public workplace identifier",
+                      "title": "startsWith(\"wkp_\")",
+                      "examples": ["wkp_1234"],
+                      "pattern": "^wkp_"
+                    },
+                    "name": { "type": "string", "examples": ["Warp HQ", "Remote - John Doe"] },
+                    "type": { "type": "string", "enum": ["remote", "office"] },
+                    "status": { "type": "string", "enum": ["active", "archived"] },
+                    "address": {
+                      "type": "object",
+                      "required": ["line1", "city", "postalCode", "state", "country"],
+                      "properties": {
+                        "line1": {
+                          "type": "string",
+                          "description": "a non empty string",
+                          "title": "nonEmptyString",
+                          "minLength": 1
+                        },
+                        "line2": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+                        "city": { "type": "string" },
+                        "postalCode": { "type": "string" },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "AL",
+                            "AK",
+                            "AZ",
+                            "AR",
+                            "CA",
+                            "CO",
+                            "CT",
+                            "DC",
+                            "DE",
+                            "FL",
+                            "GA",
+                            "HI",
+                            "ID",
+                            "IL",
+                            "IN",
+                            "IA",
+                            "KS",
+                            "KY",
+                            "LA",
+                            "ME",
+                            "MD",
+                            "MA",
+                            "MI",
+                            "MN",
+                            "MS",
+                            "MO",
+                            "MT",
+                            "NE",
+                            "NV",
+                            "NH",
+                            "NJ",
+                            "NM",
+                            "NY",
+                            "NC",
+                            "ND",
+                            "OH",
+                            "OK",
+                            "OR",
+                            "PA",
+                            "RI",
+                            "SC",
+                            "SD",
+                            "TN",
+                            "TX",
+                            "UT",
+                            "VT",
+                            "VA",
+                            "WA",
+                            "WV",
+                            "WI",
+                            "WY"
+                          ]
+                        },
+                        "country": { "type": "string", "enum": ["US"] }
+                      },
+                      "additionalProperties": false,
+                      "description": "A valid US address"
+                    },
+                    "createdAt": { "$ref": "#/components/schemas/Date" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "WorkplaceAlreadyExists",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkplaceAlreadyExists" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a new workplace.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "type", "address"],
+                "properties": {
+                  "name": {
+                    "$ref": "#/components/schemas/Trimmed",
+                    "description": "a non empty string",
+                    "title": "nonEmptyString",
+                    "minLength": 1
+                  },
+                  "type": { "type": "string", "enum": ["remote", "office"] },
+                  "address": {
+                    "type": "object",
+                    "required": ["line1", "city", "postalCode", "state", "country"],
+                    "properties": {
+                      "line1": {
+                        "type": "string",
+                        "description": "a non empty string",
+                        "title": "nonEmptyString",
+                        "minLength": 1
+                      },
+                      "line2": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+                      "city": { "type": "string" },
+                      "postalCode": { "type": "string" },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "AL",
+                          "AK",
+                          "AZ",
+                          "AR",
+                          "CA",
+                          "CO",
+                          "CT",
+                          "DC",
+                          "DE",
+                          "FL",
+                          "GA",
+                          "HI",
+                          "ID",
+                          "IL",
+                          "IN",
+                          "IA",
+                          "KS",
+                          "KY",
+                          "LA",
+                          "ME",
+                          "MD",
+                          "MA",
+                          "MI",
+                          "MN",
+                          "MS",
+                          "MO",
+                          "MT",
+                          "NE",
+                          "NV",
+                          "NH",
+                          "NJ",
+                          "NM",
+                          "NY",
+                          "NC",
+                          "ND",
+                          "OH",
+                          "OK",
+                          "OR",
+                          "PA",
+                          "RI",
+                          "SC",
+                          "SD",
+                          "TN",
+                          "TX",
+                          "UT",
+                          "VT",
+                          "VA",
+                          "WA",
+                          "WV",
+                          "WI",
+                          "WY"
+                        ]
+                      },
+                      "country": { "type": "string", "enum": ["US"] }
+                    },
+                    "additionalProperties": false,
+                    "description": "A valid US address"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/workplaces/{id}": {
+      "patch": {
+        "tags": ["Workplaces"],
+        "operationId": "Workplaces.update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "Public workplace identifier",
+              "title": "startsWith(\"wkp_\")",
+              "examples": ["wkp_1234"],
+              "pattern": "^wkp_"
+            },
+            "required": true,
+            "description": "Public workplace identifier"
+          }
+        ],
+        "security": [{ "apiKey": [] }],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "name", "type", "status", "address", "createdAt"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Public workplace identifier",
+                      "title": "startsWith(\"wkp_\")",
+                      "examples": ["wkp_1234"],
+                      "pattern": "^wkp_"
+                    },
+                    "name": { "type": "string", "examples": ["Warp HQ", "Remote - John Doe"] },
+                    "type": { "type": "string", "enum": ["remote", "office"] },
+                    "status": { "type": "string", "enum": ["active", "archived"] },
+                    "address": {
+                      "type": "object",
+                      "required": ["line1", "city", "postalCode", "state", "country"],
+                      "properties": {
+                        "line1": {
+                          "type": "string",
+                          "description": "a non empty string",
+                          "title": "nonEmptyString",
+                          "minLength": 1
+                        },
+                        "line2": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+                        "city": { "type": "string" },
+                        "postalCode": { "type": "string" },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "AL",
+                            "AK",
+                            "AZ",
+                            "AR",
+                            "CA",
+                            "CO",
+                            "CT",
+                            "DC",
+                            "DE",
+                            "FL",
+                            "GA",
+                            "HI",
+                            "ID",
+                            "IL",
+                            "IN",
+                            "IA",
+                            "KS",
+                            "KY",
+                            "LA",
+                            "ME",
+                            "MD",
+                            "MA",
+                            "MI",
+                            "MN",
+                            "MS",
+                            "MO",
+                            "MT",
+                            "NE",
+                            "NV",
+                            "NH",
+                            "NJ",
+                            "NM",
+                            "NY",
+                            "NC",
+                            "ND",
+                            "OH",
+                            "OK",
+                            "OR",
+                            "PA",
+                            "RI",
+                            "SC",
+                            "SD",
+                            "TN",
+                            "TX",
+                            "UT",
+                            "VT",
+                            "VA",
+                            "WA",
+                            "WV",
+                            "WI",
+                            "WY"
+                          ]
+                        },
+                        "country": { "type": "string", "enum": ["US"] }
+                      },
+                      "additionalProperties": false,
+                      "description": "A valid US address"
+                    },
+                    "createdAt": { "$ref": "#/components/schemas/Date" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request did not match the expected schema",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/HttpApiDecodeError" } }
+            }
+          },
+          "401": {
+            "description": "ApiKeyUnauthorized",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ApiKeyUnauthorized" } }
+            }
+          },
+          "403": {
+            "description": "MissingRequiredPermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/MissingRequiredPermissions" },
+                    { "$ref": "#/components/schemas/ApiNotEnabled" }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "WorkplaceNotFound",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkplaceNotFound" } }
+            }
+          },
+          "409": {
+            "description": "WorkplaceAlreadyExists",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/WorkplaceAlreadyExists" } }
+            }
+          },
+          "429": {
+            "description": "RateLimitExceeded",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RateLimitExceeded" } }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    { "$ref": "#/components/schemas/InternalServerError" },
+                    { "$ref": "#/components/schemas/InternalServerError" }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Update an existing workplace.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [],
+                "properties": { "name": { "type": "string" } },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Date": { "type": "string", "description": "a string to be decoded into a Date" },
+      "HttpApiDecodeError": {
+        "type": "object",
+        "required": ["issues", "message", "_tag"],
+        "properties": {
+          "issues": { "type": "array", "items": { "$ref": "#/components/schemas/Issue" } },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["HttpApiDecodeError"] }
+        },
+        "additionalProperties": false,
+        "description": "The request did not match the expected schema"
+      },
+      "Issue": {
+        "type": "object",
+        "required": ["_tag", "path", "message"],
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "Pointer",
+              "Unexpected",
+              "Missing",
+              "Composite",
+              "Refinement",
+              "Transformation",
+              "Type",
+              "Forbidden"
+            ],
+            "description": "The tag identifying the type of parse issue"
+          },
+          "path": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/PropertyKey" },
+            "description": "The path to the property where the issue occurred"
+          },
+          "message": { "type": "string", "description": "A descriptive message explaining the issue" }
+        },
+        "additionalProperties": false,
+        "description": "Represents an error encountered while parsing a value to match the schema"
+      },
+      "PropertyKey": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "number" },
+          {
+            "type": "object",
+            "required": ["_tag", "key"],
+            "properties": { "_tag": { "type": "string", "enum": ["symbol"] }, "key": { "type": "string" } },
+            "additionalProperties": false,
+            "description": "an object to be decoded into a globally shared symbol"
+          }
+        ]
+      },
+      "InternalServerError": { "$id": "/schemas/void", "title": "InternalServerError" },
+      "ApiKeyUnauthorized": {
+        "type": "object",
+        "required": ["message", "_tag"],
+        "properties": {
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["ApiKeyUnauthorized"] }
+        },
+        "additionalProperties": false
+      },
+      "RateLimitExceeded": {
+        "type": "object",
+        "required": ["retryAt", "message", "_tag"],
+        "properties": {
+          "retryAt": { "$ref": "#/components/schemas/DateTimeUtc" },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["RateLimitExceeded"] }
+        },
+        "additionalProperties": false
+      },
+      "DateTimeUtc": { "type": "string", "description": "a string to be decoded into a DateTime.Utc" },
+      "MissingRequiredPermissions": {
+        "type": "object",
+        "required": ["requiredPermissions", "message", "_tag"],
+        "properties": {
+          "requiredPermissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["scope", "level"],
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "enum": ["company:workers:profile", "company:departments", "company:time_off", "company:workplaces"]
+                },
+                "level": { "type": "string", "enum": ["read", "write", "manage"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["MissingRequiredPermissions"] }
+        },
+        "additionalProperties": false
+      },
+      "ApiNotEnabled": {
+        "type": "object",
+        "required": ["message", "_tag"],
+        "properties": {
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["ApiNotEnabled"] }
+        },
+        "additionalProperties": false
+      },
+      "Trimmed": {
+        "type": "string",
+        "description": "a string with no leading or trailing whitespace",
+        "title": "trimmed",
+        "pattern": "^\\S[\\s\\S]*\\S$|^\\S$|^$"
+      },
+      "DepartmentAlreadyExists": {
+        "type": "object",
+        "required": ["name", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique public id of the department",
+            "title": "startsWith(\"dpt_\")",
+            "examples": ["dpt_1234"],
+            "pattern": "^dpt_"
+          },
+          "name": { "type": "string" },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["DepartmentAlreadyExists"] }
+        },
+        "additionalProperties": false
+      },
+      "DepartmentNotFound": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique public id of the department",
+            "title": "startsWith(\"dpt_\")",
+            "examples": ["dpt_1234"],
+            "pattern": "^dpt_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["DepartmentNotFound"] }
+        },
+        "additionalProperties": false
+      },
+      "TimeOffPolicyNotFound": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "a string starting with \"top_\"",
+                "title": "startsWith(\"top_\")",
+                "examples": ["top_1234"],
+                "pattern": "^top_"
+              },
+              { "type": "number" }
+            ]
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["TimeOffPolicyNotFound"] }
+        },
+        "additionalProperties": false
+      },
+      "TimeOffRequestNotFoundError": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": { "anyOf": [{ "type": "string" }, { "type": "number" }] },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["TimeOffRequestNotFoundError"] }
+        },
+        "additionalProperties": false
+      },
+      "WorkerNotFoundError": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the worker.",
+            "title": "startsWith(\"wrk_\")",
+            "examples": ["wrk_1234"],
+            "pattern": "^wrk_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["WorkerNotFoundError"] }
+        },
+        "additionalProperties": false,
+        "description": "The specified worker could not be found."
+      },
+      "OfficeWorkLocation": {
+        "type": "object",
+        "required": ["type", "workplaceId"],
+        "properties": {
+          "type": { "type": "string", "enum": ["office"] },
+          "workplaceId": {
+            "type": "string",
+            "description": "Public workplace identifier",
+            "title": "startsWith(\"wkp_\")",
+            "examples": ["wkp_1234"],
+            "pattern": "^wkp_"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Employee works from a company workplace."
+      },
+      "RemoteWorkLocation": {
+        "type": "object",
+        "required": ["type", "state"],
+        "properties": {
+          "type": { "type": "string", "enum": ["remote"] },
+          "state": {
+            "type": "string",
+            "enum": [
+              "AL",
+              "AK",
+              "AZ",
+              "AR",
+              "CA",
+              "CO",
+              "CT",
+              "DC",
+              "DE",
+              "FL",
+              "GA",
+              "HI",
+              "ID",
+              "IL",
+              "IN",
+              "IA",
+              "KS",
+              "KY",
+              "LA",
+              "ME",
+              "MD",
+              "MA",
+              "MI",
+              "MN",
+              "MS",
+              "MO",
+              "MT",
+              "NE",
+              "NV",
+              "NH",
+              "NJ",
+              "NM",
+              "NY",
+              "NC",
+              "ND",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VT",
+              "VA",
+              "WA",
+              "WV",
+              "WI",
+              "WY"
+            ],
+            "description": "The US state where the remote employee works. Required for tax purposes."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Employee works remotely from a US state."
+      },
+      "StateRegistrationRequired": {
+        "type": "object",
+        "required": ["state", "message", "_tag"],
+        "properties": {
+          "state": { "type": "string" },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["StateRegistrationRequired"] }
+        },
+        "additionalProperties": false,
+        "description": "You are hiring in a state where your company does not have an existing tax registration. Set stateRegistration to 'self_managed' or 'warp_managed' to proceed."
+      },
+      "WorkplaceNotFound": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Public workplace identifier",
+            "title": "startsWith(\"wkp_\")",
+            "examples": ["wkp_1234"],
+            "pattern": "^wkp_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["WorkplaceNotFound"] }
+        },
+        "additionalProperties": false
+      },
+      "ManagerNotFoundError": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the worker.",
+            "title": "startsWith(\"wrk_\")",
+            "examples": ["wrk_1234"],
+            "pattern": "^wrk_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["ManagerNotFoundError"] }
+        },
+        "additionalProperties": false,
+        "description": "The specified manager could not be found. The managerId must reference an existing worker."
+      },
+      "PayScheduleNotConfigured": {
+        "type": "object",
+        "required": ["paySchedule", "message", "_tag"],
+        "properties": {
+          "paySchedule": {
+            "type": "string",
+            "enum": ["weekly", "biweekly", "monthly", "semimonthly", "quarterly", "annually"]
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["PayScheduleNotConfigured"] }
+        },
+        "additionalProperties": false,
+        "description": "The specified pay schedule has not been configured for your company. Create a pay schedule with this frequency before assigning workers to it."
+      },
+      "SubscriptionLimitError": {
+        "type": "object",
+        "required": ["message", "_tag"],
+        "properties": {
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["SubscriptionLimitError"] }
+        },
+        "additionalProperties": false,
+        "description": "The requested action exceeds your current subscription limits. This may be due to US state limits or missing global payroll access."
+      },
+      "InvalidWorkerStatusError": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the worker.",
+            "title": "startsWith(\"wrk_\")",
+            "examples": ["wrk_1234"],
+            "pattern": "^wrk_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["InvalidWorkerStatusError"] }
+        },
+        "additionalProperties": false,
+        "description": "The worker's current status does not allow this action. For example, only draft or invited workers can be invited, and only draft or invited workers can be deleted."
+      },
+      "WorkerAlreadyExistsError": {
+        "type": "object",
+        "required": ["message", "_tag"],
+        "properties": {
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["WorkerAlreadyExistsError"] }
+        },
+        "additionalProperties": false,
+        "description": "A user with this email already exists and is linked to another worker."
+      },
+      "CannotDeleteWorker": {
+        "type": "object",
+        "required": ["id", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the worker.",
+            "title": "startsWith(\"wrk_\")",
+            "examples": ["wrk_1234"],
+            "pattern": "^wrk_"
+          },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["CannotDeleteWorker"] }
+        },
+        "additionalProperties": false,
+        "description": "This worker cannot be deleted because they have progressed beyond the draft or invited stage. Active workers must be properly offboarded."
+      },
+      "WorkplaceAlreadyExists": {
+        "type": "object",
+        "required": ["name", "message", "_tag"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Public workplace identifier",
+            "title": "startsWith(\"wkp_\")",
+            "examples": ["wkp_1234"],
+            "pattern": "^wkp_"
+          },
+          "name": { "type": "string" },
+          "message": { "type": "string" },
+          "_tag": { "type": "string", "enum": ["WorkplaceAlreadyExists"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": { "apiKey": { "type": "apiKey", "name": "x-api-key", "in": "header" } }
+  },
+  "security": [{ "apiKey": [] }],
+  "tags": [
+    {
+      "name": "Departments",
+      "description": "Endpoints for department management. Create, list, and update departments within your company."
+    },
+    {
+      "name": "Time Off",
+      "description": "Endpoints for worker time off management. See time off requests, which workers are assigned to which policies, or worker remaining balances."
+    },
+    {
+      "name": "Workers",
+      "description": "Endpoints for worker management. \"Workers\" include anyone employed by your company, whether US or international, full-time employees or contractors."
+    },
+    {
+      "name": "Workplaces",
+      "description": "Endpoints for workplace management. Create, list, and update workplaces within your company."
+    }
+  ],
+  "servers": [{ "url": "https://api.joinwarp.com", "description": "Production" }]
+}

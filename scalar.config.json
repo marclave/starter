@@ -62,6 +62,491 @@
             }
           }
         }
+      },
+      "/access-service": {
+        "type": "openapi",
+        "title": "Scalar API",
+        "filepath": "api/access-service.json",
+        "namespace": "scalar",
+        "slug": "access-service"
+      },
+      "/warp-api": {
+        "type": "openapi",
+        "title": "Warp API",
+        "filepath": "api/warp-api.json",
+        "namespace": "scalar",
+        "slug": "warp-api"
+      }
+    }
+  },
+  "sdks": {
+    "access-service": {
+      "title": "Scalar API SDK",
+      "slug": "access-service",
+      "namespace": "scalar",
+      "api": {
+        "namespace": "scalar",
+        "slug": "access-service"
+      },
+      "config": {
+        "name": "Scalar API",
+        "resources": {
+          "registry": {
+            "models": {
+              "version": "#/components/schemas/version",
+              "access_group": "#/components/schemas/access-group"
+            },
+            "methods": {
+              "list_all_api_documents": "get /v1/apis",
+              "list_api_documents": "get /v1/apis/{namespace}",
+              "create_api_document": "post /v1/apis/{namespace}",
+              "update_api_document": "patch /v1/apis/{namespace}/{slug}",
+              "delete_api_document": "delete /v1/apis/{namespace}/{slug}",
+              "retrieve_api_document_version": "get /v1/apis/{namespace}/{slug}/version/{semver}",
+              "update_api_document_version": "patch /v1/apis/{namespace}/{slug}/version/{semver}",
+              "delete_api_document_version": "delete /v1/apis/{namespace}/{slug}/version/{semver}",
+              "list_api_document_version_metadata": "get /v1/apis/{namespace}/{slug}/version/{semver}/metadata",
+              "create_api_document_version": "post /v1/apis/{namespace}/{slug}/version",
+              "create_api_document_access_group": "post /v1/apis/{namespace}/{slug}/access-group",
+              "delete_api_document_access_group": "delete /v1/apis/{namespace}/{slug}/access-group"
+            }
+          },
+          "schemas": {
+            "methods": {
+              "list": "get /v1/schemas/{namespace}",
+              "create": "post /v1/schemas/{namespace}",
+              "update": "patch /v1/schemas/{namespace}/{slug}",
+              "delete": "delete /v1/schemas/{namespace}/{slug}",
+              "retrieve_version": "get /v1/schemas/{namespace}/{slug}/version/{semver}",
+              "delete_version": "delete /v1/schemas/{namespace}/{slug}/version/{semver}",
+              "create_version": "post /v1/schemas/{namespace}/{slug}/version",
+              "create_access_group": "post /v1/schemas/{namespace}/{slug}/access-group",
+              "delete_access_group": "delete /v1/schemas/{namespace}/{slug}/access-group"
+            }
+          },
+          "login_portals": {
+            "models": {
+              "login_portal_email": "#/components/schemas/login-portal-email",
+              "login_portal_page": "#/components/schemas/login-portal-page"
+            },
+            "methods": {
+              "retrieve": "get /v1/login-portals/{slug}",
+              "update": "patch /v1/login-portals/{slug}",
+              "delete": "delete /v1/login-portals/{slug}",
+              "create": "post /v1/login-portals",
+              "list": "get /v1/login-portals"
+            }
+          },
+          "rules": {
+            "methods": {
+              "list_rulesets": "get /v1/rulesets/{namespace}",
+              "create_ruleset": "post /v1/rulesets/{namespace}",
+              "update_ruleset": "patch /v1/rulesets/{namespace}/{slug}",
+              "delete_ruleset": "delete /v1/rulesets/{namespace}/{slug}",
+              "retrieve_ruleset_document": "get /v1/rulesets/{namespace}/{slug}",
+              "create_ruleset_access_group": "post /v1/rulesets/{namespace}/{slug}/access-group",
+              "delete_ruleset_access_group": "delete /v1/rulesets/{namespace}/{slug}/access-group"
+            }
+          },
+          "themes": {
+            "methods": {
+              "list": "get /v1/themes",
+              "create": "post /v1/themes",
+              "update": "patch /v1/themes/{slug}",
+              "replace_document": "put /v1/themes/{slug}",
+              "delete": "delete /v1/themes/{slug}",
+              "retrieve": "get /v1/themes/{slug}"
+            }
+          },
+          "teams": {
+            "methods": {
+              "list": "get /v1/teams"
+            }
+          },
+          "scalar_docs": {
+            "models": {
+              "slug": "#/components/schemas/slug"
+            },
+            "methods": {
+              "list_guides": "get /v1/guides",
+              "create_guide": "post /v1/guides",
+              "publish_guide": "post /v1/guides/{slug}/publish"
+            }
+          },
+          "namespaces": {
+            "methods": {
+              "list": "get /v1/namespaces"
+            }
+          },
+          "authentication": {
+            "methods": {
+              "exchange_personal_token": "post /v1/auth/exchange",
+              "list_current_user": "get /v1/auth/me"
+            }
+          }
+        },
+        "targets": {
+          "rust": {
+            "packageName": "scalar-api"
+          },
+          "typescript": {
+            "packageName": "@scalar/sdk",
+            "destinations": {
+              "production": {
+                "repo": "scalar/scalar-node",
+                "branch": "next"
+              }
+            },
+            "publish": {
+              "npm": true,
+              "tag": "next"
+            }
+          }
+        },
+        "clientSettings": {
+          "opts": {
+            "BearerAuth": {
+              "type": "string",
+              "readEnv": "BEARER_AUTH",
+              "securityScheme": "BearerAuth",
+              "role": "value"
+            }
+          },
+          "defaultClientName": "Scalar",
+          "defaultClientExampleName": "Scalar"
+        },
+        "environments": {
+          "production": "https://access.scalar.com",
+          "local": "http://127.0.0.1:4010"
+        },
+        "environmentOrder": [
+          "production",
+          "local"
+        ],
+        "settings": {
+          "positionalParams": "all"
+        }
+      }
+    },
+    "warp-api": {
+      "title": "Warp API SDK",
+      "slug": "warp-api",
+      "namespace": "scalar",
+      "api": {
+        "namespace": "scalar",
+        "slug": "warp-api"
+      },
+      "config": {
+        "name": "warp",
+        "version": "0.1.0",
+        "resources": {
+          "time_off": {
+            "methods": {
+              "list_requests": {
+                "kind": "http",
+                "endpoint": "get /v1/time_off/requests",
+                "verb": "get",
+                "path": "/v1/time_off/requests",
+                "defaultRequestOptions": {
+                  "headers": {}
+                },
+                "paginated": "cursor_page"
+              }
+            },
+            "models": {},
+            "subresources": {
+              "policies": {
+                "methods": {
+                  "list": {
+                    "kind": "http",
+                    "endpoint": "get /v1/time_off/policies",
+                    "verb": "get",
+                    "path": "/v1/time_off/policies",
+                    "defaultRequestOptions": {
+                      "headers": {}
+                    },
+                    "paginated": "cursor_page"
+                  },
+                  "retrieve": {
+                    "kind": "http",
+                    "endpoint": "get /v1/time_off/policies/{id}",
+                    "verb": "get",
+                    "path": "/v1/time_off/policies/{id}",
+                    "defaultRequestOptions": {
+                      "headers": {}
+                    }
+                  }
+                },
+                "models": {},
+                "subresources": {},
+                "defaultRequestOptions": {
+                  "headers": {}
+                },
+                "custom": false
+              }
+            },
+            "defaultRequestOptions": {
+              "headers": {}
+            },
+            "custom": false
+          },
+          "workers": {
+            "methods": {
+              "list": {
+                "kind": "http",
+                "endpoint": "get /v1/workers",
+                "verb": "get",
+                "path": "/v1/workers",
+                "defaultRequestOptions": {
+                  "headers": {}
+                },
+                "paginated": "cursor_page"
+              },
+              "retrieve": {
+                "kind": "http",
+                "endpoint": "get /v1/workers/{id}",
+                "verb": "get",
+                "path": "/v1/workers/{id}",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "delete": {
+                "kind": "http",
+                "endpoint": "delete /v1/workers/{id}",
+                "verb": "delete",
+                "path": "/v1/workers/{id}",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "create_employee": {
+                "kind": "http",
+                "endpoint": "post /v1/workers/employee",
+                "verb": "post",
+                "path": "/v1/workers/employee",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "create_contractor": {
+                "kind": "http",
+                "endpoint": "post /v1/workers/contractor",
+                "verb": "post",
+                "path": "/v1/workers/contractor",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "invite": {
+                "kind": "http",
+                "endpoint": "post /v1/workers/{id}/invite",
+                "verb": "post",
+                "path": "/v1/workers/{id}/invite",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              }
+            },
+            "models": {},
+            "subresources": {},
+            "defaultRequestOptions": {
+              "headers": {}
+            },
+            "custom": false
+          },
+          "departments": {
+            "methods": {
+              "list": {
+                "kind": "http",
+                "endpoint": "get /v1/departments",
+                "verb": "get",
+                "path": "/v1/departments",
+                "defaultRequestOptions": {
+                  "headers": {}
+                },
+                "paginated": "cursor_page"
+              },
+              "create": {
+                "kind": "http",
+                "endpoint": "post /v1/departments",
+                "verb": "post",
+                "path": "/v1/departments",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "update": {
+                "kind": "http",
+                "endpoint": "patch /v1/departments/{id}",
+                "verb": "patch",
+                "path": "/v1/departments/{id}",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              }
+            },
+            "models": {},
+            "subresources": {},
+            "defaultRequestOptions": {
+              "headers": {}
+            },
+            "custom": false
+          },
+          "workplaces": {
+            "methods": {
+              "list": {
+                "kind": "http",
+                "endpoint": "get /v1/workplaces",
+                "verb": "get",
+                "path": "/v1/workplaces",
+                "defaultRequestOptions": {
+                  "headers": {}
+                },
+                "paginated": "cursor_page"
+              },
+              "create": {
+                "kind": "http",
+                "endpoint": "post /v1/workplaces",
+                "verb": "post",
+                "path": "/v1/workplaces",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              },
+              "update": {
+                "kind": "http",
+                "endpoint": "patch /v1/workplaces/{id}",
+                "verb": "patch",
+                "path": "/v1/workplaces/{id}",
+                "defaultRequestOptions": {
+                  "headers": {}
+                }
+              }
+            },
+            "models": {},
+            "subresources": {},
+            "defaultRequestOptions": {
+              "headers": {}
+            },
+            "custom": false
+          }
+        },
+        "targets": {
+          "typescript": {
+            "packageName": "warp-hr",
+            "destinations": {
+              "production": {
+                "repo": "amritk/warp-sdk-typescript",
+                "branch": "candidate"
+              }
+            }
+          },
+          "go": {
+            "packageName": "warasdp-hr",
+            "destinations": {
+              "production": {
+                "repo": "TeamWarp/warp-go-sdk"
+              }
+            },
+            "publish": {
+              "go": true
+            },
+            "repo": "TeamWarp/warp-go-sdk"
+          },
+          "cli": {
+            "destinations": {
+              "production": {
+                "repo": "TeamWarp/warp-cli"
+              }
+            },
+            "publish": {
+              "homebrew": {
+                "tapRepo": "TeamWarp/homebrew-tap",
+                "homepage": "https://warp.co",
+                "description": "The official CLI for Warp"
+              }
+            },
+            "binaryName": "warp-hr"
+          }
+        },
+        "clientSettings": {
+          "opts": {
+            "api_key": {
+              "type": "string",
+              "readEnv": "WARP_API_KEY",
+              "securityScheme": "apiKey"
+            }
+          },
+          "defaultHeaders": {},
+          "responseHeaders": {},
+          "defaultClientName": "vorp",
+          "defaultClientExampleName": "clientingVorp"
+        },
+        "environments": {
+          "production": "https://api.joinwarp.com"
+        },
+        "customCasings": {},
+        "environmentOrder": [
+          "production"
+        ],
+        "pagination": [
+          {
+            "name": "cursor_page",
+            "type": "cursorId",
+            "paramLocation": "query",
+            "request": {
+              "afterId": {
+                "type": "cursorId",
+                "param": "afterId",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "beforeId": {
+                "type": "cursor",
+                "param": "beforeId",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "response": {
+              "data": {
+                "type": "items",
+                "location": "body",
+                "property": "data",
+                "itemCursor": [
+                  "id"
+                ],
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "x-stainless-pagination-property": {
+                          "purpose": "cursor_item_id"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "querySettings": {
+          "arrayFormat": "repeat"
+        },
+        "settings": {
+          "unwrapResponseFields": [],
+          "license": "Apache-2.0"
+        }
       }
     }
   }
